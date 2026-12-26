@@ -1,0 +1,17 @@
+name: DaniMail iOS
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+jobs:
+  build:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+      - run: brew install xcodegen
+      - run: xcodegen generate
+      - run: xcodebuild -project DaniMail.xcodeproj -scheme DaniMail -configuration Debug -sdk iphonesimulator -derivedDataPath build CODE_SIGNING_ALLOWED=NO build
+      - uses: actions/upload-artifact@v4
+        with:
+          name: DaniMail-iOS-Simulator
+          path: build/Build/Products/Debug-iphonesimulator/DaniMail.app
